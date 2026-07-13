@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christine Jane Yara · Projects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #1a1a2e;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 1.5rem 4rem 1.5rem 4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            background: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a i {
+            font-size: 1rem;
+            color: white;
+        }
+
+        .nav-links a:hover {
+            color: #b70f97;
+        }
+
+        .nav-links a.active {
+            color: #b70f97;
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 4rem 4rem 4rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;  /* indicates clickable */
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #8c52ff;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .project-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.85);
+            flex: 1;
+            text-align: justify;
+        }
+
+        /* small icon hint */
+        .project-card .click-hint {
+            margin-top: 0.8rem;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            letter-spacing: 0.3px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 0.8rem;
+        }
+        .project-card .click-hint i {
+            margin-right: 4px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem;
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 0.9rem;
+            }
+
+            .projects {
+                padding: 1.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 1rem 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .project-card {
+                padding: 1.2rem;
+            }
+
+            .project-image {
+                height: 160px;
+            }
+
+            .project-name {
+                font-size: 1.1rem;
+            }
+
+            .project-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVIGATION - FULL WIDTH ===== -->
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i>HOME</a></li>
+            <li><a href="about.html"><i class="fas fa-user"></i>ABOUT</a></li>
+            <li><a href="projects.html" class="active"><i class="fas fa-code"></i>PROJECTS</a></li>
+            <li><a href="certificates.html"><i class="fas fa-certificate"></i>CERTIFICATES</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i>CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section class="projects">
+        <div class="projects-grid">
+            <!-- DILG MORION -->
+            <div class="project-card" data-url="https://github.com/yrapotskie/DILG_MORION.git">
+                <div class="project-image">
+                    <img src="dilg.png" alt="DILG MORION" />
+                </div>
+                <h3 class="project-name">DILG MORION</h3>
+                <p class="project-description">
+                    DILG MORION is a web-based system that streamlines employee leave management by enabling staff to submit leave requests, track their status, view leave credits, and access personal records online.
+                </p>
+                <div class="click-hint"><i class="fas fa-external-link-alt"></i> Source Code </div>
+            </div>
+
+            <!-- Tomato Counter App -->
+            <div class="project-card" data-url="https://github.com/yrapotskie/SmartHarvest.git">
+                <div class="project-image">
+                    <img src="tomatoApp.png" alt="Tomato Counter App" />
+                </div>
+                <h3 class="project-name">TOMATO COUNTER APP</h3>
+                <p class="project-description">
+                    This project is a mobile app that is used for monitoring the harvested tomatoes. It displays the current harvest weight and it also generates a weekly harvest report.
+                </p>
+                <div class="click-hint"><i class="fas fa-external-link-alt"></i> Source Code </div>
+            </div>
+
+            <!-- GoodChow Food Ordering System -->
+            <div class="project-card" data-url="https://github.com/yrapotskie/GoodChow.git">
+                <div class="project-image">
+                    <img src="goodchow.png" alt="GoodChow Food Ordering System" />
+                </div>
+                <h3 class="project-name">GOODCHOW FOOD ORDERING SYSTEM</h3>
+                <p class="project-description">
+                    It is a website for online food ordering system for GoodChow. Through it, the customer can order their foods and can able to choose their seats based on its availability.
+                </p>
+                <div class="click-hint"><i class="fas fa-external-link-alt"></i> Source Code </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            "use strict";
+
+            console.log('🌟 Christine Jane Yara · Projects');
+            console.log('👩‍💻 Aspiring Software Developer & Data Analyst');
+
+            // Make all cards with data-url clickable
+            const clickableCards = document.querySelectorAll('.project-card[data-url]');
+            clickableCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    const url = this.getAttribute('data-url');
+                    if (url) {
+                        window.open(url, '_blank');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christine Jane Yara · Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #1a1a2e;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* ===== NAVIGATION - FULL WIDTH ===== */
+        nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 1.5rem 4rem 1.5rem 4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            background: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a i {
+            font-size: 1rem;
+            color: white;
+        }
+
+        .nav-links a:hover {
+            color: #b70f97;
+        }
+
+        .nav-links a.active {
+            color: #b70f97;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 4rem 4rem 4rem;
+            display: flex;
+            gap: 4rem;
+            align-items: flex-start;
+            flex-direction: row;
+        }
+
+        /* ===== LEFT COLUMN: about content ===== */
+        .about-content {
+            flex: 1;
+        }
+
+        .about-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            margin-top: 0;
+        }
+
+        .about-text {
+            color: white;
+            font-size: 1.1rem;
+            line-height: 1.18;
+            margin-bottom: 1.3rem;
+            max-width: 700px;
+        }
+
+        .about-text:first-of-type {
+            margin-top: 0;
+        }
+
+        .about-text:last-of-type {
+            margin-bottom: 1rem;
+        }
+
+        .about-details {
+            display: none;
+        }
+
+        /* ===== RIGHT COLUMN: education card ===== */
+        .about-right {
+            flex: 0 0 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding-top: 0;
+            margin-top: 0;
+        }
+
+        .education-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 2.2rem 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            max-width: 420px;
+            width: 100%;
+            transition: transform 0.2s ease;
+            color: white;
+            margin-top: 4.5rem;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .education-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .education-card .card-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.7;
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .education-card .card-title i {
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+
+        .education-card .university {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.1rem;
+            line-height: 1.2;
+            color: white;
+        }
+
+        .education-card .degree {
+            font-size: 1.1rem;
+            font-weight: 700;
+            opacity: 1;
+            margin-bottom: 1.2rem;
+            color: white;
+        }
+
+        /* ===== META ITEMS ===== */
+        .education-card .meta-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            font-size: 1.1rem;
+            padding: 0.4rem 0;
+            color: white;
+        }
+
+        .education-card .meta-item .meta-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.5;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .education-card .meta-item .meta-label i {
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* ===== WHITE TEXT FOR ALL VALUES ===== */
+        .education-card .meta-item .meta-value {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-left: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white !important;
+        }
+
+        .education-card .meta-divider {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin: 0.6rem 0 0.4rem 0;
+        }
+
+        .education-card .meta-divider-light {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            margin: 0.2rem 0 0.2rem 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .about {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+                align-items: center;
+            }
+
+            .about-right {
+                flex: 0 0 auto;
+                width: 100%;
+                align-items: center;
+                margin-top: 2rem;
+            }
+
+            .education-card {
+                max-width: 100%;
+                margin: 0 auto;
+                margin-top: 0;
+                pointer-events: none;
+            }
+
+            .about-content {
+                width: 100%;
+                text-align: left;
+            }
+
+            .about-text {
+                max-width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            nav {
+                padding: 1.5rem 2rem;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem;
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 0.9rem;
+            }
+            
+            .about {
+                padding: 1.5rem;
+            }
+
+            .about-title {
+                font-size: 2rem;
+            }
+            
+            .about-text {
+                font-size: 1rem;
+            }
+
+            .education-card {
+                padding: 1.8rem;
+                margin-top: 0;
+                pointer-events: none;
+            }
+
+            .education-card .university {
+                font-size: 1.3rem;
+            }
+
+            .education-card .degree {
+                font-size: 1.3rem;
+            }
+
+            .education-card .meta-item .meta-value {
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 1rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            
+            .about-title {
+                font-size: 1.6rem;
+            }
+            
+            .about-text {
+                font-size: 0.95rem;
+            }
+
+            .education-card {
+                padding: 1.5rem;
+                margin-top: 0;
+                pointer-events: none;
+            }
+
+            .education-card .university {
+                font-size: 1.1rem;
+            }
+
+            .education-card .degree {
+                font-size: 1.1rem;
+            }
+
+            .education-card .meta-item .meta-value {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVIGATION - FULL WIDTH ===== -->
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i>HOME</a></li>
+            <li><a href="about.html" class="active"><i class="fas fa-user"></i>ABOUT</a></li>
+            <li><a href="projects.html"><i class="fas fa-code"></i>PROJECTS</a></li>
+            <li><a href="certificates.html"><i class="fas fa-certificate"></i>CERTIFICATES</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i>CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about">
+        <div class="about-content">
+            <h1 class="about-title">ABOUT ME</h1>
+            <p class="about-text">
+                I am a recent Computer Engineering graduate from Marinduque State University.
+            </p>
+            <p class="about-text">
+                I have worked on projects ranging from web and software development to automation and intelligent systems, combining technical knowledge with creativity to deliver impactful results.
+            </p>
+            <p class="about-text">
+                Beyond software development, I am eager to explore the field of data analytics. I enjoy working with data, identifying patterns, and using analytical thinking to support better decision-making. I am continuously expanding my knowledge in data analysis tools and techniques and look forward to applying them to real-world challenges.
+            </p>
+            <p class="about-text">
+                As a fast learner with strong problem-solving skills, I am eager to grow, embrace new technologies, and contribute to meaningful projects.
+            </p>
+        </div>
+
+        <!-- RIGHT: education card  -->
+        <div class="about-right">
+            <div class="education-card">
+                <!-- Education with icon beside it -->
+                <div class="card-title">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </div>
+                <div class="university">Marinduque State University</div>
+                <div class="degree">BS Computer Engineering</div>
+
+                <div class="meta-divider"></div>
+
+                <!-- Graduated -->
+                <div class="meta-item">
+                    <span class="meta-label">
+                        <i class="fas fa-calendar-alt"></i> Graduated
+                    </span>
+                    <span class="meta-value">May 28, 2026</span>
+                </div>
+
+                <div class="meta-divider-light"></div>
+
+                <!-- Location -->
+                <div class="meta-item">
+                    <span class="meta-label">
+                        <i class="fas fa-map-marker-alt"></i> Location
+                    </span>
+                    <span class="meta-value">Marinduque, Philippines</span>
+                </div>
+
+                <!-- Language -->
+                <div class="meta-item" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem; margin-top: 0.2rem;">
+                    <span class="meta-label">
+                        <i class="fas fa-globe"></i> Language
+                    </span>
+                    <span class="meta-value">English, Filipino</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            "use strict";
+
+            console.log('🌟 Christine Jane Yara · Portfolio');
+            console.log('👩‍💻 Aspiring Software Developer & Data Analyst');
+
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+            });
+        })();
+    </script>
+</body>
+</html>
